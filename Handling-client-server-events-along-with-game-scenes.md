@@ -31,8 +31,8 @@ sequenceDiagram
     participant a as alexa (any)
     c1 ->> s: createRoom
     c2 ->> s: joinRoom
-    c1 ->> s: gameReady
-    c2 ->> s: gameReady
+    c1 -) s: gameReady
+    c2 -) s: gameReady
     activate s
     par
         s ->> c1: gameStart
