@@ -42,15 +42,21 @@ sequenceDiagram
     end
     Note over a: roomId required
     loop player move
-        alt player attacks
+        alt
             c1 ->> s: attack
             activate s
         else
             c2 ->> s: attack
-        else
+        else voice input
             activate a
             a ->> s: alexaAttack
             deactivate a
+        else gesture recognition
+            c1 ->> s: lock
+            activate s
+            a -x s: alexaAttack
+            c1 ->> s: attack
+            deactivate s
         end
         par
         s ->> c1: attack
