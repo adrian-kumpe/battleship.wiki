@@ -1,4 +1,4 @@
-todo
+Changing Phaser Scenes is done in conjunction with events sent between client and server:
 
 ```mermaid
 ---
@@ -18,7 +18,7 @@ stateDiagram-v2
     GameOver--> MainMenu
 ```
 
-todo
+Sending events between client and server follows the following pattern:
 
 ```mermaid
 ---
