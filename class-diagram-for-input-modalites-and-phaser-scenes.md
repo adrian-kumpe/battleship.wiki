@@ -1,6 +1,6 @@
 ```mermaid
 ---
-title: Simplified Class Diagram for Game Scene
+title: Strongly Simplified Class Diagram for Game Scene (w/ Keyboard and Voice Input)
 ---
 classDiagram
 direction RL
@@ -25,7 +25,7 @@ note for KeyboardInput "basic implementation of keyboard input modality"
 note for VoiceInput "basic implementation of voice input modality"
 note for Game_Game "Phaser scene 'Game'"
 note for Game_InputLogic "implements logic for 'Game' scene"
-note for Game_KeyboardInputLogic "maps keyboard input to InputLogic methods\n& extends those methods"
+note for Game_KeyboardInputLogic "maps keyboard input to InputLogic methods\n& extends those methods (e.g. hides focus frame after selecting a ship)"
 note for Game_VoiceInputLogic "maps voice input to InputLogic methods\n& extends those methods"
 
 ```
@@ -34,12 +34,13 @@ note for Game_VoiceInputLogic "maps voice input to InputLogic methods\n& extends
 
 ```mermaid
 ---
-title: Animal example
+title: Simplified Class Diagram for GameSetup Scene (w/ Keyboard Input)
 ---
 classDiagram
 direction RL
 class InputLogicBase~IInputLogicExtension~{
     <<Abstract>>
+    #IInputLogicExtension[] extensions
     +registerExtension()
 }
 class KeyboardInput{
@@ -57,18 +58,21 @@ namespace GameSetup{
         +selectCoordExt()
     }
     class GameSetup_KeyboardInputLogic["KeyboardInputLogic"]{
+        -inputLogic
         +selectCoordExt()
-        -arrowKeyAction()
     }
-    class GameSetup_GameSetup["GameSetup"]
+    class GameSetup_GameSetup["GameSetup"]{
+        +inputLogic
+        +keyboardInputLogic
+    }
 }
 InputLogicBase~GameSetup_IInputLogicExtension~ <|-- GameSetup_InputLogic
 KeyboardInput <|-- GameSetup_KeyboardInputLogic
-GameSetup_IInputLogicExtension <|-- GameSetup_KeyboardInputLogic : implements
-GameSetup_InputLogic .. GameSetup_IInputLogicExtension : completes methods
+GameSetup_IInputLogicExtension <|.. GameSetup_KeyboardInputLogic 
+GameSetup_InputLogic "1" o-- "n" GameSetup_IInputLogicExtension : registerExtension()\n calls ext methods
+GameSetup_InputLogic .. GameSetup_IInputLogicExtension : defines methods
 GameSetup_GameSetup --> "1" GameSetup_InputLogic
 GameSetup_GameSetup --> "1" GameSetup_KeyboardInputLogic
-GameSetup_InputLogic --> "1" GameSetup_KeyboardInputLogic : registerExtension()\n calls ext methods
-GameSetup_InputLogic <.. GameSetup_KeyboardInputLogic : calls methods
+GameSetup_InputLogic "1" <-- GameSetup_KeyboardInputLogic : calls methods
 GameSetup_GameSetup --|> Scene
 ```
